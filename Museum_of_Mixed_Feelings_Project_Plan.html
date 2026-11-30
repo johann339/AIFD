@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff7ef" />
+  <meta name="description" content="The Museum of Mixed Feelings: an interactive, memory-making virtual exhibition for AI-generated art. Final experimental project plan for AI for Designers, Fall 2026." />
+  <title>The Museum of Mixed Feelings · Experimental Project Plan</title>
+  <style>
+    :root{--paper:#fff8f0;--paper2:#fff0e7;--white:#fffefa;--ink:#322a36;--muted:#766a78;--pink:#f54d98;--lightpink:#ffd3e5;--lilac:#ddcbf7;--mint:#c7e9d8;--butter:#f9e5a0;--line:#e6d5d5;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;--sans:'Avenir Next','Segoe UI',Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--sans);overflow-x:hidden}a{color:inherit}button{font:inherit}::selection{background:#ff97c2;color:var(--ink)}
+    .texture{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
+    .shell{width:min(1220px,calc(100% - 44px));margin:auto}.topbar{background:#322a36;color:#ffe9f1;padding:10px 20px;font-size:10px;letter-spacing:.22em;text-align:center;text-transform:uppercase;font-weight:700}.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:23px 0;border-bottom:1px solid var(--line)}
+    .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{width:40px;height:40px;border-radius:50%;background:var(--pink);display:grid;place-items:center;transform:rotate(-12deg);box-shadow:0 5px 0 #d9377f24}.mark svg{width:25px;height:25px}.wordmark-label{font:700 16px/1.1 var(--serif);letter-spacing:-.04em}.wordmark-label small{font:600 9px/1.3 var(--sans);color:var(--muted);display:block;letter-spacing:.12em;margin-top:5px;text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{font-size:11px;text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.navlinks a:hover{color:var(--pink)}.pill{border:1px solid var(--ink);border-radius:999px;padding:8px 13px;white-space:nowrap;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+    .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:45px;align-items:center;padding:80px 0 98px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#a13c69;font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.eyebrow:before{content:'';display:inline-block;width:33px;height:2px;background:var(--pink)}
+    h1,h2,h3,p{margin-top:0}h1{font:400 clamp(66px,8.5vw,128px)/.92 var(--serif);letter-spacing:-.078em;margin:27px 0 28px;max-width:770px}h1 em{font-style:italic;color:#d94083}.hero-desc{font-size:18px;line-height:1.75;max-width:510px;color:#574854}.hero-note{font:italic 18px/1.45 var(--serif);color:#95738c;margin:22px 0 28px}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px}.cta{background:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:14px 23px;font-size:12px;letter-spacing:.03em;font-weight:750;color:white;text-decoration:none;display:inline-flex;gap:11px;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;cursor:pointer}.cta:hover{transform:translateY(-3px);box-shadow:0 9px 0 #efbacc}.cta.secondary{background:transparent;color:var(--ink)}
+    .hero-art{position:relative;aspect-ratio:.92;min-height:430px;background:var(--lilac);border:2px solid #403443;border-radius:240px 240px 22px 22px;box-shadow:17px 17px 0 var(--lightpink),21px 21px 0 #473946;overflow:hidden}.arch{position:absolute;inset:22px 22px 0;border-radius:200px 200px 0 0;background:linear-gradient(#fefaf1,#f4d8d4);border:2px solid #403443;overflow:hidden}.arch:before{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:#f7e8d0;border-top:2px solid #bfaba6;transform:perspective(140px) rotateX(18deg);transform-origin:bottom}.hero-wall{position:absolute;top:22%;left:-5%;right:-5%;height:42%;display:flex;align-items:center;justify-content:center;gap:20px;transform:perspective(550px) rotateY(-8deg)}
+    .hero-frame{background:#fffaf4;padding:7px;border:9px ridge #e7b986;box-shadow:7px 9px 0 #332b3633;display:block;width:28%;height:73%;transform:rotate(-3deg)}.hero-frame:nth-child(2){height:100%;width:32%;transform:rotate(2deg)}.hero-frame:nth-child(3){transform:rotate(-1deg)}.hero-paint{height:100%;position:relative;overflow:hidden}.abstract-a{background:radial-gradient(circle at 70% 25%,#f99aaf 0 15%,transparent 16%),linear-gradient(145deg,#bba3df 20%,#77537c 20% 46%,#f6b4a1 46% 68%,#eef0cc 68%)}.abstract-b{background:radial-gradient(circle at 40% 40%,transparent 0 18%,#f7da97 19% 26%,transparent 27%),radial-gradient(circle at 50% 85%,#ff7cad 0 20%,transparent 21%),linear-gradient(135deg,#d6f1e4,#81b7bc)}.abstract-c{background:linear-gradient(42deg,#684c7d 30%,transparent 31%),repeating-linear-gradient(0deg,#f6ceda 0 22px,#fdeedd 22px 38px)}
+    .hero-splat{position:absolute;z-index:2;left:40%;top:31%;width:88px;height:85px;background:#f83d88e0;border-radius:47% 53% 31% 69% / 45% 37% 63% 55%;transform:rotate(34deg);box-shadow:-21px 5px 0 -20px #f83d88,21px 29px 0 -15px #f83d88,11px -29px 0 -18px #f83d88}.hero-splat:before{content:'';position:absolute;width:11px;height:54px;left:43px;top:68px;border-radius:30% 30% 70% 70%;background:#f83d88}.hero-splat:after{content:'';position:absolute;width:16px;height:16px;left:-24px;top:2px;background:#f83d88;border-radius:50%}.hero-caption{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#695266;font:italic 16px var(--serif);transform:rotate(-2deg)}
+    .corner-sticker{position:absolute;top:4%;right:2%;background:var(--butter);border:2px solid var(--ink);border-radius:50%;height:112px;width:112px;display:grid;place-items:center;text-align:center;font:italic 17px/1.05 var(--serif);transform:rotate(16deg);box-shadow:6px 6px 0 #352a35;z-index:3}.corner-sticker b{font-size:25px}
+    .arrow-divider{display:flex;gap:15px;align-items:center;justify-content:center;color:#cf4e8a;font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:55px;font-weight:800}.arrow-divider:before,.arrow-divider:after{content:'';height:1px;flex:1;background:var(--line)}
+    .section{padding:70px 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:30px}.section h2{font:400 clamp(45px,6vw,79px)/1 var(--serif);letter-spacing:-.06em;margin:15px 0 0}.section h2 em{font-style:italic;color:#d94482}.section-heading .lead{max-width:375px;color:#6e5b69;font-size:14px;margin:0 0 4px}
+    .concept-strip{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.concept-card{background:#fffefa;border:1.5px solid #332b36;border-radius:23px;padding:clamp(26px,3.4vw,46px);min-height:305px;position:relative;overflow:hidden}.concept-card.blush{background:#ffe1eb}.concept-card h3{font:italic 37px/1.13 var(--serif);letter-spacing:-.04em;max-width:530px}.concept-card p{max-width:600px;color:#675866}.card-number{font:italic 25px var(--serif);color:#c65b88;margin-bottom:28px}.concept-doodle{position:absolute;right:-35px;bottom:-66px;width:230px;height:230px;border:2px dashed #cb78a5;border-radius:50%;opacity:.45}.concept-doodle:after{content:'';position:absolute;inset:25px;border:2px solid #cb78a5;border-radius:50%}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}.principle{border:1px solid #ddc6c4;background:var(--white);border-radius:17px;padding:25px 23px 22px;position:relative}.principle:nth-child(2){background:#f9eeff}.principle:nth-child(3){background:#eff8ef}.principle .ico{width:39px;height:39px;background:var(--lightpink);border-radius:11px;display:grid;place-items:center;font-size:21px;margin-bottom:24px}.principle h3{font:italic 27px/1.15 var(--serif);margin:0 0 10px}.principle p{font-size:13px;color:#70606d;margin:0}
+    .demo-section{background:var(--ink);color:#fff7f1;margin-top:65px;padding:85px 0 91px;overflow:hidden;position:relative}.demo-section:before{content:'';position:absolute;right:-100px;top:-130px;border-radius:50%;width:550px;height:550px;border:1px solid #ffffff2a;box-shadow:0 0 0 40px #ffffff05,0 0 0 100px #ffffff05;pointer-events:none}.demo-section .eyebrow{color:#fab9d6}.demo-section .eyebrow:before{background:#ff6dad}.demo-section h2{color:#fff7f1;font:400 clamp(54px,7vw,92px)/.99 var(--serif);letter-spacing:-.06em;margin:16px 0 0}.demo-section h2 em{color:#ff9ec7}.demo-section .section-heading .lead{color:#d6c7d2}.demo-chrome{position:relative;background:#f7eee7;border:3px solid #f8c4d7;border-radius:24px;color:var(--ink);box-shadow:11px 11px 0 #fa88ba5c;overflow:hidden}
+    .demo-header{padding:15px 23px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #d9c6c9;background:#fff9f2}.demo-header strong{font:italic 22px var(--serif)}.demo-header span{font-size:9px;letter-spacing:.14em;font-weight:800;color:#786472;text-transform:uppercase}
+    .gallery-window{height:320px;position:relative;background:linear-gradient(#f7eee7,#e7d6da 73%,#c4b1a9 73%,#cbbab1);overflow:hidden;isolation:isolate;cursor:crosshair}.gallery-window:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 145px,#bca4a630 145px 148px);opacity:.33;pointer-events:none}.gallery-window:after{content:'';position:absolute;inset:0;z-index:4;box-shadow:inset 65px 0 55px -50px #332a3580,inset -65px 0 55px -50px #332a3580;pointer-events:none}.gallery-track{height:100%;display:flex;align-items:center;gap:0;width:max-content;animation:galleryMove 49s linear infinite;will-change:transform}.gallery-track.paused,.gallery-track:hover{animation-play-state:paused}.gallery-set{display:flex;align-items:center;gap:44px;flex-shrink:0;padding-right:44px}@keyframes galleryMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .picture-unit{width:226px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:20px}.picture-unit:nth-child(2){margin-top:2px}.picture-unit:nth-child(3){margin-top:34px}.frame{width:174px;height:218px;border:10px ridge #c39762;padding:8px;background:#fff6df;box-shadow:5px 8px 0 #402f3440,0 0 0 1px #50363a}.picture-unit:nth-child(2) .frame{border-color:#b7a4ae}.picture-unit:nth-child(3) .frame{border-color:#b59d72}.painting{width:100%;height:100%;position:relative;overflow:hidden;touch-action:manipulation;cursor:crosshair;background:#e6bfd0}.painting:focus-visible{outline:4px solid var(--pink);outline-offset:5px}.painting-art{position:absolute;inset:0;pointer-events:none}.paint1{background:radial-gradient(circle at 60% 34%,#ffe9ac 0 14%,transparent 15%),linear-gradient(141deg,transparent 41%,#c47b92 41% 53%,transparent 54%),linear-gradient(23deg,#8b86ac 0 48%,#cde7df 48% 72%,#efa8aa 72%)}.paint2{background:radial-gradient(circle at 45% 33%,#ffafd1 0 18%,transparent 19%),radial-gradient(ellipse at 66% 68%,#f8c86d 0 13%,transparent 14%),repeating-linear-gradient(90deg,#c0c3db 0 24px,#f2e6e3 24px 41px)}.paint3{background:linear-gradient(118deg,transparent 0 47%,#fff0bb 47% 54%,transparent 54%),radial-gradient(circle at 70% 30%,#fc8c9a 0 15%,transparent 16%),linear-gradient(40deg,#57899b 35%,#c5d8b6 35% 70%,#e7a9aa 70%)}
+    .splatter{position:absolute;z-index:2;pointer-events:none;background:#ee418bdf;border-radius:45% 55% 43% 57% / 52% 38% 62% 48%;transform:translate(-50%,-50%) rotate(var(--r));width:var(--s);height:var(--s);box-shadow:-14px 8px 0 -11px #ee418b,20px 15px 0 -13px #ee418b,18px -17px 0 -15px #ee418b}.splatter:before{content:'';position:absolute;left:42%;top:70%;width:11%;height:74%;background:#ee418bdc;border-radius:45% 45% 70% 70%}.splatter:after{content:'';position:absolute;left:-19%;top:-10%;width:15%;height:15%;background:#ee418b;border-radius:50%}
+    .picture-label{color:#54444c;font:italic 14px/1 var(--serif)}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;padding:17px 20px;background:#fff9f2;border-top:1px solid #d9c6c9;align-items:center}.tool{border:1px solid #cbabbc;border-radius:999px;background:white;color:#5b4c5a;padding:11px 16px;cursor:pointer;font:750 12px var(--sans);transition:.15s}.tool[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}.tool:hover{transform:translateY(-2px)}.tool:focus-visible{outline:3px solid var(--pink);outline-offset:3px}.controls .flex{flex:1}.demo-status{font-size:11px;color:#745b69;padding:0 21px 18px;background:#fff9f2;min-height:25px}.demo-disclaimer{display:flex;gap:18px;justify-content:space-between;align-items:center;margin-top:19px;color:#e6d0db;font-size:12px;line-height:1.8}.demo-disclaimer strong{color:#ffc7df}
+    .blueprint{padding:94px 0 72px}.blueprint-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.blueprint-card{border:1.5px solid #d6b9bf;border-radius:20px;padding:28px 29px;background:#fffefa}.blueprint-card:nth-child(2){background:#f8edfa}.blueprint-card h3{font:italic 32px var(--serif);margin:0 0 16px}.blueprint-card ul{padding-left:20px;margin:0;color:#665565;font-size:14px}.blueprint-card li{margin-bottom:10px}.blueprint-card li::marker{color:var(--pink)}.mini-tag{font-size:10px;letter-spacing:.17em;font-weight:800;color:#c54181;margin-bottom:14px;text-transform:uppercase}
+    .timeline{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #463744;border-radius:23px;overflow:hidden;background:#fffdf8}.phase{padding:25px 22px;border-right:1px solid #e3ced5}.phase:last-child{border-right:0}.phase .when{font:800 10px var(--sans);text-transform:uppercase;letter-spacing:.16em;color:#d94a8c}.phase h3{font:italic 25px/1.1 var(--serif);margin:16px 0 10px}.phase p{font-size:12px;color:#766473;margin:0}.phase:nth-child(1){background:#ffe3ef}.phase:nth-child(2){background:#fff4d5}.phase:nth-child(3){background:#f0e9fe}.phase:nth-child(4){background:#e6f5ea}
+    .ethos{display:grid;grid-template-columns:1fr .82fr;gap:26px;margin:0 auto 96px}.ethos-card{border:1.5px solid #3b2d3b;background:#332939;color:#fff5ed;border-radius:22px;padding:42px}.ethos-card h2{font:italic clamp(41px,4.8vw,67px)/1.05 var(--serif);letter-spacing:-.05em}.ethos-card p{color:#e1cbdc}.ethos-card.light{background:#fbdce8;color:#382d39}.ethos-card.light p{color:#765b6a}.ethos-card .tiny{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f8b0d3;font-weight:800;margin-bottom:22px}.ethos-card.light .tiny{color:#bb4079}
+    .footer{padding:32px 0 45px;border-top:1px solid #e1cbd1;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#6f5b69;font-size:11px}.footer a{font-weight:800;text-decoration:none;border-bottom:1px solid #d2518f}.footer a:hover{color:var(--pink)}.star{color:#da4786}
+    @media(max-width:950px){.navlinks{gap:12px}.hero{grid-template-columns:1fr 0.8fr;gap:28px}.hero-art{min-height:360px}.corner-sticker{right:-3%;top:0;width:85px;height:85px;font-size:13px}.concept-strip{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:repeat(2,1fr)}.phase:nth-child(2){border-right:0}.phase:nth-child(-n+2){border-bottom:1px solid #e3ced5}}
+    @media(max-width:720px){.shell{width:min(100% - 32px,1220px)}.topbar{font-size:9px;padding:9px}.nav{padding:16px 0}.navlinks a:not(:last-child){display:none}.pill{font-size:8px;padding:8px 9px}.wordmark-label{font-size:14px}.hero{display:flex;flex-direction:column;gap:42px;padding:53px 0 65px}.hero>div:first-child{width:100%}h1{font-size:clamp(65px,15vw,95px)}.hero-desc{font-size:16px}.hero-art{width:min(430px,90%);min-height:0;aspect-ratio:.97}.section{padding:50px 0}.section-heading{display:block}.section-heading .lead{margin-top:22px}.section h2{font-size:clamp(43px,10vw,65px)}.concept-strip,.principles,.blueprint-grid,.ethos{grid-template-columns:1fr}.concept-card{min-height:245px}.principles{gap:12px}.demo-section{padding:70px 0}.demo-section h2{font-size:clamp(52px,12vw,78px)}.demo-header{padding:13px}.demo-header strong{font-size:19px}.demo-header span{max-width:132px;line-height:1.35;text-align:right}.gallery-window{height:290px}.gallery-set{gap:30px;padding-right:30px}.picture-unit{width:184px}.frame{width:142px;height:182px}.controls{padding:15px 10px}.tool{padding:10px 12px;font-size:11px}.demo-status{padding:0 14px 15px}.demo-disclaimer{display:block}.blueprint{padding:70px 0 60px}.timeline{grid-template-columns:1fr}.phase{border-right:0;border-bottom:1px solid #e3ced5}.phase:last-child{border-bottom:0}.ethos{margin-bottom:65px}.ethos-card{padding:33px 25px}.footer{display:block;text-align:center}.footer>*{display:block;margin:0 auto 12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery-track{animation:none!important;transform:none!important}.cta,.tool{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="texture" aria-hidden="true"></div>
+  <div class="topbar">ART 3041 · AI for Designers · Fall 2026 · Final Experimental Project Proposal</div>
+  <div class="shell">
+    <nav class="nav" aria-label="Project navigation">
+      <a class="wordmark" href="#top" aria-label="Museum of Mixed Feelings, back to top">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 9c-5-6-12-3-12 5 0 9 7 14 12 14s12-5 12-14C28 6 21 3 16 9Z" fill="#ffdbef"/><path d="M16 9C13 3 18 3 20 5c-2-1-5 2-4 4Z" fill="#366b4b"/><path d="M14 10c-1-5-5-5-8-5 4-1 8 0 10 4 2-3 7-4 10-3-5 2-7 4-10 4Z" fill="#3f845c"/></svg></span>
+        <span class="wordmark-label">the museum of<br>mixed feelings <small>working title · project no. 18</small></span>
+      </a>
+      <div class="navlinks"><a href="#concept">Concept</a><a href="#prototype">Tiny preview</a><a href="#plan">The plan</a><span class="pill">proposal · v 1.0</span></div>
+    </nav>
+    <header class="hero" id="top">
+      <div>
+        <span class="eyebrow">A living gallery of artificial art</span>
+        <h1>A museum<br>with a <em>memory.</em><br>And a tomato<br>problem.</h1>
+        <p class="hero-desc">A virtual exhibition of artworks created throughout AI for Designers, where visitors may admire, vandalize, and restore the collection—and leave a trace for the next person.</p>
+        <p class="hero-note">“Your opinion will be on display.”</p>
+        <div class="buttons"><a class="cta" href="#prototype">Try the tiny preview <span aria-hidden="true">↗</span></a><a class="cta secondary" href="#plan">See the project plan <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of three artworks in a pastel museum, with a bright pink tomato splatter on the middle painting">
+        <div class="arch"><div class="hero-wall"><div class="hero-frame"><div class="hero-paint abstract-a"></div></div><div class="hero-frame"><div class="hero-paint abstract-b"></div></div><div class="hero-frame"><div class="hero-paint abstract-c"></div></div></div><div class="hero-splat"></div><div class="hero-caption">Please do not touch the art. (Unless…)</div></div>
+        <div class="corner-sticker">Visitor<br><b>approved?</b><br>maybe</div>
+      </div>
+    </header>
+    <div class="arrow-divider">A proposal for a highly un-serious institution <span aria-hidden="true">✳</span></div>
+    <section id="concept" class="section" aria-labelledby="concept-head">
+      <div class="section-heading"><div><div class="eyebrow">01 / The idea</div><h2 id="concept-head">Not quite a<br><em>portfolio.</em></h2></div><p class="lead">Instead of hanging my semester's work in a static online gallery, I want to make the act of looking part of the artwork.</p></div>
+      <div class="concept-strip">
+        <div class="concept-card"><div class="card-number">I / The exhibition</div><h3>Imagine standing at the center of a slow, endless carousel of framed art.</h3><p>AI-generated stills from different assignments glide gently from left to right. The space feels curated, elegant, and slightly too serious for what is about to happen.</p><div class="concept-doodle" aria-hidden="true"></div></div>
+        <div class="concept-card blush"><div class="card-number">II / The disruption</div><h3>Visitors are offered two tools.</h3><p>A pink tomato to throw at an artwork—and a wipe to remove the mess someone else left behind. No star ratings. No conventional dislike button. Just material consequences.</p><div style="position:absolute;right:20px;bottom:12px;font-size:74px;transform:rotate(-18deg)" aria-hidden="true">🍅</div></div>
+      </div>
+      <div class="principles">
+        <div class="principle"><div class="ico" aria-hidden="true">↔</div><h3>The art keeps moving.</h3><p>A gentle, continuous left-to-right procession, with the ability to pause and interact with individual frames.</p></div>
+        <div class="principle"><div class="ico" aria-hidden="true">✹</div><h3>The tomatoes leave evidence.</h3><p>A throw becomes a pink splash on the canvas—visible to future visitors when shared persistence is implemented.</p></div>
+        <div class="principle"><div class="ico" aria-hidden="true">✧</div><h3>Cleaning is a choice.</h3><p>Visitors may restore an artwork, add to its stains, or let the marks accumulate. Every intervention changes the display.</p></div>
+      </div>
+    </section>
+  </div>
+  <section class="demo-section" id="prototype" aria-labelledby="prototype-head">
+    <div class="shell">
+      <div class="section-heading"><div><div class="eyebrow">02 / A tiny interactive sketch</div><h2 id="prototype-head">Go ahead.<br><em>Judge me.</em></h2></div><p class="lead">A miniature proof of concept, not the finished museum. Choose a tool, then click or tap a painting. Hover over the gallery to pause its motion.</p></div>
+      <div class="demo-chrome">
+        <div class="demo-header"><strong>Gallery no. 01 — The Unfinished Collection</strong><span>CONCEPT ART ONLY · PLACEHOLDERS</span></div>
+        <div class="gallery-window" id="gallery-window" aria-label="Miniature gallery prototype. Select tomato or wipe, then click a painting.">
+          <div class="gallery-track" id="gallery-track">
+            <div class="gallery-set">
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="a" tabindex="0" role="button" aria-label="Artwork one. Click to apply selected tool."><div class="painting-art paint1"></div></div></div><span class="picture-label">Study in reconsideration, no. 01</span></div>
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="b" tabindex="0" role="button" aria-label="Artwork two. Click to apply selected tool."><div class="painting-art paint2"></div></div></div><span class="picture-label">An uncertain masterpiece, no. 02</span></div>
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="c" tabindex="0" role="button" aria-label="Artwork three. Click to apply selected tool."><div class="painting-art paint3"></div></div></div><span class="picture-label">Untitled, for legal reasons, no. 03</span></div>
+            </div>
+            <div class="gallery-set" aria-hidden="true">
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="a"><div class="painting-art paint1"></div></div></div><span class="picture-label">Study in reconsideration, no. 01</span></div>
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="b"><div class="painting-art paint2"></div></div></div><span class="picture-label">An uncertain masterpiece, no. 02</span></div>
+              <div class="picture-unit"><div class="frame"><div class="painting" data-artwork="c"><div class="painting-art paint3"></div></div></div><span class="picture-label">Untitled, for legal reasons, no. 03</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls" aria-label="Gallery tools">
+          <button class="tool" type="button" id="tomato-tool" aria-pressed="true">🍅 &nbsp; Throw tomato</button>
+          <button class="tool" type="button" id="wipe-tool" aria-pressed="false">✳ &nbsp; Wipe away</button>
+          <span class="flex"></span>
+          <button class="tool" type="button" id="pause-tool" aria-pressed="false">Ⅱ &nbsp; Pause gallery</button>
+          <button class="tool" type="button" id="reset-tool">↺ &nbsp; Reset my preview</button>
+        </div>
+        <div class="demo-status" id="demo-status" aria-live="polite">Select a painting to leave a pink mark. Your marks will remain in this browser after refresh.</div>
+      </div>
+      <div class="demo-disclaimer"><span><strong>Important:</strong> This tiny demonstration stores splatters only in your own browser. It does <em>not</em> share them with other visitors yet.</span><span>The full shared gallery is the project's next technical milestone.</span></div>
+    </div>
+  </section>
+  <div class="shell">
+    <section class="section blueprint" id="plan" aria-labelledby="plan-head">
+      <div class="section-heading"><div><div class="eyebrow">03 / How it will work</div><h2 id="plan-head">The <em>blueprint.</em></h2></div><p class="lead">An achievable first version, followed by one ambitious technical addition: a gallery that remembers other people.</p></div>
+      <div class="blueprint-grid">
+        <div class="blueprint-card"><div class="mini-tag">Design & interaction</div><h3>The visitor experience</h3><ul><li>Gather roughly five to eight artworks from my AI for Designers assignments for the initial exhibition.</li><li>Build a softly lit, horizontally moving gallery with framed images and readable artwork labels.</li><li>Introduce a toolbar with pink tomatoes, wipes, and pause/resume controls.</li><li>Use layered splatters and subtle impact animations to make tomato throws tactile.</li><li>Let visitors clean marks through a wipe interaction instead of resetting the whole page.</li></ul></div>
+        <div class="blueprint-card"><div class="mini-tag">Technical approach</div><h3>The museum's memory</h3><ul><li>Build in HTML, CSS, and JavaScript and publish on GitHub Pages.</li><li>Prototype the interactions with <strong>localStorage</strong>, so they survive a refresh in one browser.</li><li>Connect a hosted database, such as <strong>Supabase</strong>, to store normalized stain positions per artwork.</li><li>Load the shared stain state for each visitor; record new throws and cleaning actions.</li><li>Explore live updates and moderation/anti-spam safeguards if time permits.</li></ul></div>
+      </div>
+      <div class="timeline" aria-label="Two-week project timeline">
+        <div class="phase"><div class="when">Today · Plan</div><h3>Pitch the idea</h3><p>Publish this HTML proposal on the class index, complete with concept, visuals, and an interactive sketch.</p></div>
+        <div class="phase"><div class="when">Next class · Prototype</div><h3>Build the room</h3><p>Bring in real assignment artwork, refine the gallery motion, and develop tomato and wipe interactions.</p></div>
+        <div class="phase"><div class="when">Week 1–2 · Systems</div><h3>Give it memory</h3><p>Implement a shared database and test what different visitors can see and erase.</p></div>
+        <div class="phase"><div class="when">Final · Exhibition</div><h3>Open the doors</h3><p>Polish responsive design, visual effects, accessibility, and browser testing before the final presentation.</p></div>
+      </div>
+    </section>
+    <div class="ethos">
+      <div class="ethos-card"><div class="tiny">04 / Why this belongs in AI for Designers</div><h2>Made with AI.<br>Then judged<br>by humans.</h2><p>The exhibits originate in AI-assisted creative assignments. AI also helps prototype the bespoke gallery, interactive effects, and code—allowing me to develop a playful digital space beyond a conventional portfolio. Yet the audience, not the algorithm, decides how each work is treated.</p></div>
+      <div class="ethos-card light"><div class="tiny">05 / The interesting contradiction</div><h2>A stain is not<br>a <em>verdict.</em></h2><p>Someone may throw a tomato because they dislike a work, because it is funny, or because the pink stain actually looks beautiful. Cleaning might be admiration, censorship, or boredom. The gallery records behavior without pretending to know the visitor's intentions.</p><p style="font:italic 23px/1.35 var(--serif);margin-bottom:0;color:#bd477b">The artwork is never really finished.</p></div>
+    </div>
+    <footer class="footer"><span><span class="star">✳</span> The Museum of Mixed Feelings · Working title · Project plan · November 30, 2026</span><span>ART 3041 — AI for Designers · Final Experiment</span><a href="index.html">Return to course index ↗</a></footer>
+  </div>
+  <script>
+    (()=>{
+      'use strict';
+      const key='mixed-feelings-mini-preview-v1';
+      const paintings=['a','b','c'];
+      let marks={a:[],b:[],c:[]};
+      try{const stored=JSON.parse(localStorage.getItem(key)||'null');if(stored&&typeof stored==='object'){for(const id of paintings){if(Array.isArray(stored[id]))marks[id]=stored[id].filter(s=>s&&Number.isFinite(s.x)&&Number.isFinite(s.y)).slice(-25)}}}catch(e){}
+      const status=document.getElementById('demo-status');
+      const track=document.getElementById('gallery-track');
+      const tomato=document.getElementById('tomato-tool');
+      const wipe=document.getElementById('wipe-tool');
+      const pause=document.getElementById('pause-tool');
+      const reset=document.getElementById('reset-tool');
+      let tool='tomato';
+      const save=()=>{try{localStorage.setItem(key,JSON.stringify(marks))}catch(e){status.textContent='The demo is working, but this browser is blocking local saving.'}};
+      const paint=()=>{
+        document.querySelectorAll('[data-artwork]').forEach(el=>{
+          el.querySelectorAll('.splatter').forEach(node=>node.remove());
+          const id=el.dataset.artwork;
+          for(const s of marks[id]){
+            const p=document.createElement('span');p.className='splatter';
+            p.style.left=s.x+'%';p.style.top=s.y+'%';p.style.setProperty('--s',s.s+'px');p.style.setProperty('--r',s.r+'deg');
+            el.appendChild(p);
+          }
+        });
+      };
+      const count=()=>paintings.reduce((n,k)=>n+marks[k].length,0);
+      function apply(el,x,y){
+        const id=el.dataset.artwork;
+        if(!paintings.includes(id))return;
+        x=Math.max(5,Math.min(95,x));y=Math.max(7,Math.min(92,y));
+        if(tool==='tomato'){
+          marks[id].push({x:Math.round(x),y:Math.round(y),s:Math.round(29+Math.random()*19),r:Math.round(Math.random()*360)});
+          if(marks[id].length>25)marks[id].shift();
+          status.textContent='SPLAT! This preview now contains '+count()+' pink mark'+(count()===1?'':'s')+'. Try the wipe.';
+        }else{
+          if(!marks[id].length){status.textContent='Already spotless. A small miracle.'}
+          else{const distance=(s)=>(s.x-x)**2+(s.y-y)**2;let best=0;for(let i=1;i<marks[id].length;i++)if(distance(marks[id][i])<distance(marks[id][best]))best=i;marks[id].splice(best,1);status.textContent='One mark removed. '+count()+' remain in this browser.'}
+        }
+        save();paint();
+      }
+      track.addEventListener('click',e=>{
+        const p=e.target.closest('[data-artwork]');if(!p)return;
+        const r=p.getBoundingClientRect();apply(p,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);
+      });
+      track.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('[data-artwork]');if(!p)return;e.preventDefault();apply(p,50,50)});
+      function choose(name){tool=name;tomato.setAttribute('aria-pressed',String(name==='tomato'));wipe.setAttribute('aria-pressed',String(name==='wipe'));status.textContent=name==='tomato'?'Tomato selected. Click or tap a painting to throw.':'Wipe selected. Click or tap a stained painting to clean one mark.'}
+      tomato.addEventListener('click',()=>choose('tomato'));
+      wipe.addEventListener('click',()=>choose('wipe'));
+      pause.addEventListener('click',()=>{const frozen=track.classList.toggle('paused');pause.setAttribute('aria-pressed',String(frozen));pause.textContent=frozen?'▶  Resume gallery':'Ⅱ  Pause gallery';status.textContent=frozen?'Exhibition paused. Take your time.':'The exhibition is drifting again.'});
+      reset.addEventListener('click',()=>{marks={a:[],b:[],c:[]};save();paint();status.textContent='Your local preview has been cleaned. This does not affect other visitors.'});
+      paint();
+    })();
+  </script>
+</body>
+</html>
